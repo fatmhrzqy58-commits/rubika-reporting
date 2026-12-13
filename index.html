@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>سامانه ثبت گزارش</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="brand-mark">گ</div>
+      <p class="eyebrow">سامانه آنلاین</p>
+      <h1>ثبت گزارش</h1>
+      <p class="intro">اطلاعات مربوط به حساب، کانال یا گروه روبیکا را وارد کنید تا گزارش بررسی شود.</p>
+    </header>
+
+    <section class="panel">
+      <form id="reportForm">
+        <label for="name">نام و نام خانوادگی</label>
+        <input id="name" name="name" maxlength="100" autocomplete="name" required
+               placeholder="نام خود را وارد کنید">
+
+        <label for="rubika">آیدی یا لینک حساب روبیکا</label>
+        <input id="rubika" name="rubika" maxlength="300" required
+               placeholder="آیدی یا لینک حساب، کانال یا گروه">
+
+        <label for="reportType">نوع گزارش</label>
+        <select id="reportType" name="reportType" required>
+          <option value="">انتخاب کنید</option>
+          <option value="حساب کاربری">حساب کاربری</option>
+          <option value="کانال">کانال</option>
+          <option value="گروه">گروه</option>
+        </select>
+
+        <label for="message">توضیحات کامل مشکل</label>
+        <textarea id="message" name="message" rows="7" maxlength="10000"
+                  required placeholder="شرح مشکل فیلترینگ یا محدودیت را بنویسید..."></textarea>
+
+        <label for="evidence">تصویر مدرک <span class="optional">(اختیاری، حداکثر ۵ مگابایت)</span></label>
+        <input id="evidence" name="evidence" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="privacy-note">تصویر انتخاب‌شده در مخزن خصوصی GitHub ذخیره می‌شود و فقط افراد دارای دسترسی به مخزن می‌توانند آن را ببینند.</p>
+
+        <!-- Honeypot ضدربات؛ این فیلد را حذف نکنید -->
+        <div class="trap" aria-hidden="true">
+          <label for="website">وب‌سایت</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button id="submitButton" type="submit">
+          <span class="button-label">ارسال گزارش</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">اطلاعات ارسالی فقط برای بررسی گزارش استفاده می‌شود. از ارسال رمز عبور یا اطلاعات بسیار حساس خودداری کنید.</p>
+      </form>
+    </section>
+    <footer>سامانه ثبت گزارشات</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
